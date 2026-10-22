@@ -1,0 +1,2104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V23.0.22.0" creationDateTime="2026-10-22T10:35:21.8949503" />
+  <contentHeader name="Caddy_ai2" version="0.0.0.0" modificationDateTime="2026-10-22T10:32:16.6771054" author="racarla96">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">racarla96</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Git:IsGitManaged" type="boolean">false</property>
+          <property name="Project" type="string">PLC_Machine_Expert_Basic_Caddy_AI2</property>
+          <property name="Svn:IsSvnManaged" type="boolean">false</property>
+          <property name="Title" type="string">Caddy_ai2</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/application" handleUnknown="implementation">
+      <resource name="Application">
+        <task name="MAST" interval="PT0.02S" priority="15">
+          <pouInstance name="MAIN" typeName="">
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+            </documentation>
+          </pouInstance>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+              <TaskSettings KindOfTask="Cyclic" Interval="20" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                <Watchdog Enabled="true" Time="100" TimeUnit="ms" Sensitivity="1" />
+              </TaskSettings>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>46380e6b-5c56-49b2-826b-37e404ee095d</ObjectId>
+            </data>
+          </addData>
+        </task>
+        <globalVars name="GVL_IO">
+          <variable name="I_Light_Low" address="%IX0.0">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I0:  Luces cortas (interruptor) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Light_High" address="%IX0.1">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I1:  Luces largas (interruptor) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Horn_Btn" address="%IX0.2">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I2:  Claxon pulsador </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_IndicatorL_Btn" address="%IX0.6">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I6:  Intermitente izquierda </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_IndicatorR_Btn" address="%IX0.7">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I7:  Intermitente derecha </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Auto_Btn" address="%IX1.0">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I8:  Boton modo AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Light_Position" address="%IX1.1">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I9:  Luz de posicion </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Lights_On" address="%IX1.2">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I10: General de luces (MANUAL) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Hazard_Btn" address="%IX1.3">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I11: Hazard (funciona en todos los estados) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_FwdBtn" address="%IX1.4">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I12: Marcha adelante (MANUAL) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_RevBtn" address="%IX1.5">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I13: Marcha atras (MANUAL) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Handbrake" address="%IX1.6">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I14: Freno de mano (TRUE=puesto) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Brake_Open" address="%IX1.7">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I15: Final de carrera freno ABIERTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Brake_Center" address="%IX2.0">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I16: Final de carrera freno CENTRO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Brake_Closed" address="%IX2.1">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I17: Final de carrera freno CERRADO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Accel_Btn" address="%IX2.2">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I18: Acelerador pulsado </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Reset_Btn" address="%IX2.5">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I21: Pulsador de rearme NA, activo a nivel alto (TRUE=pulsado) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_EStop" address="%IX2.6">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I22: Seta emergencia NC: TRUE=seguro, FALSE=pulsada </xhtml>
+            </documentation>
+          </variable>
+          <variable name="I_Key" address="%IX2.7">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> I23: Llave (TRUE=contacto ON) </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_Interlock" address="%QX0.0">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q0:  Interlock driver Curtis </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_Mode" address="%QX0.1">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q1:  FALSE=MANUAL, TRUE=AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_Brake_Enable" address="%QX0.2">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q2:  Habilita actuador freno automatico </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_Brake_Dir" address="%QX0.3">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q3:  Direccion freno: FALSE=ABRIR, TRUE=CERRAR </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_RGB_R" address="%QX0.4">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q4:  LED RGB canal rojo </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_RGB_G" address="%QX0.5">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q5:  LED RGB canal verde </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_RGB_B" address="%QX0.6">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q6:  LED RGB canal azul </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_Horn" address="%QX0.7">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q7:  Claxon </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_BrakeLight" address="%QX1.0">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q8:  Luz de freno trasera </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_ReverseLight" address="%QX1.1">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q9:  Luz marcha atras </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_RearStaticLight" address="%QX1.2">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q10: Luz trasera estatica / posicion </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_HighLight" address="%QX1.3">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q11: Luces largas </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_LowLight" address="%QX1.4">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q12: Luces cortas </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_FrontStaticLight" address="%QX1.5">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q13: Luz delantera estatica / posicion </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_BlinkerR" address="%QX1.6">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q14: Intermitente derecho </xhtml>
+            </documentation>
+          </variable>
+          <variable name="Q_BlinkerL" address="%QX1.7">
+            <type>
+              <BOOL />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Q15: Intermitente izquierdo </xhtml>
+            </documentation>
+          </variable>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">(* GVL_IO: mapeo fisico de E/S del TM241CE40T. Salidas transistor NPN:
+   Q_Interlock y Q_Brake_Enable requieren rele externo con cargas inductivas. *)
+
+VAR_GLOBAL
+    (* --- ENTRADAS DIGITALES --- *)
+    I_Light_Low        AT %IX0.0 : BOOL;   (* I0:  Luces cortas (interruptor) *)
+    I_Light_High       AT %IX0.1 : BOOL;   (* I1:  Luces largas (interruptor) *)
+    I_Horn_Btn         AT %IX0.2 : BOOL;   (* I2:  Claxon pulsador *)
+    (* I3=Wiper_Down, I4=Wiper_Up, I5=Wiper_Btn: SIN FUNCION, ignorados *)
+    I_IndicatorL_Btn   AT %IX0.6 : BOOL;   (* I6:  Intermitente izquierda *)
+    I_IndicatorR_Btn   AT %IX0.7 : BOOL;   (* I7:  Intermitente derecha *)
+    I_Auto_Btn         AT %IX1.0 : BOOL;   (* I8:  Boton modo AUTO *)
+    I_Light_Position   AT %IX1.1 : BOOL;   (* I9:  Luz de posicion *)
+    I_Lights_On        AT %IX1.2 : BOOL;   (* I10: General de luces (MANUAL) *)
+    I_Hazard_Btn       AT %IX1.3 : BOOL;   (* I11: Hazard (funciona en todos los estados) *)
+    I_FwdBtn           AT %IX1.4 : BOOL;   (* I12: Marcha adelante (MANUAL) *)
+    I_RevBtn           AT %IX1.5 : BOOL;   (* I13: Marcha atras (MANUAL) *)
+    I_Handbrake        AT %IX1.6 : BOOL;   (* I14: Freno de mano (TRUE=puesto) *)
+    I_Brake_Open       AT %IX1.7 : BOOL;   (* I15: Final de carrera freno ABIERTO *)
+    I_Brake_Center     AT %IX2.0 : BOOL;   (* I16: Final de carrera freno CENTRO *)
+    I_Brake_Closed     AT %IX2.1 : BOOL;   (* I17: Final de carrera freno CERRADO *)
+    (* I18: acelerador pulsado, mapeado al PLC para bloquear el Interlock (evita fallo del Curtis) *)
+    I_Accel_Btn        AT %IX2.2 : BOOL;   (* I18: Acelerador pulsado *)
+    (* I19..I20: libres, ignorados *)
+	I_Reset_Btn        AT %IX2.5 : BOOL;   (* I21: Pulsador de rearme NA, activo a nivel alto (TRUE=pulsado) *)
+    I_EStop            AT %IX2.6 : BOOL;   (* I22: Seta emergencia NC: TRUE=seguro, FALSE=pulsada *)
+    I_Key              AT %IX2.7 : BOOL;   (* I23: Llave (TRUE=contacto ON) *)
+
+    (* --- SALIDAS DIGITALES --- *)
+    Q_Interlock        AT %QX0.0 : BOOL;   (* Q0:  Interlock driver Curtis *)
+    Q_Mode             AT %QX0.1 : BOOL;   (* Q1:  FALSE=MANUAL, TRUE=AUTO *)
+    Q_Brake_Enable     AT %QX0.2 : BOOL;   (* Q2:  Habilita actuador freno automatico *)
+    Q_Brake_Dir        AT %QX0.3 : BOOL;   (* Q3:  Direccion freno: FALSE=ABRIR, TRUE=CERRAR *)
+    Q_RGB_R            AT %QX0.4 : BOOL;   (* Q4:  LED RGB canal rojo *)
+    Q_RGB_G            AT %QX0.5 : BOOL;   (* Q5:  LED RGB canal verde *)
+    Q_RGB_B            AT %QX0.6 : BOOL;   (* Q6:  LED RGB canal azul *)
+    Q_Horn             AT %QX0.7 : BOOL;   (* Q7:  Claxon *)
+    Q_BrakeLight       AT %QX1.0 : BOOL;   (* Q8:  Luz de freno trasera *)
+    Q_ReverseLight     AT %QX1.1 : BOOL;   (* Q9:  Luz marcha atras *)
+    Q_RearStaticLight  AT %QX1.2 : BOOL;   (* Q10: Luz trasera estatica / posicion *)
+    Q_HighLight        AT %QX1.3 : BOOL;   (* Q11: Luces largas *)
+    Q_LowLight         AT %QX1.4 : BOOL;   (* Q12: Luces cortas *)
+    Q_FrontStaticLight AT %QX1.5 : BOOL;   (* Q13: Luz delantera estatica / posicion *)
+    Q_BlinkerR         AT %QX1.6 : BOOL;   (* Q14: Intermitente derecho *)
+    Q_BlinkerL         AT %QX1.7 : BOOL;   (* Q15: Intermitente izquierdo *)
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>6d0e24fd-8fd3-454b-be03-280ff9c89a11</ObjectId>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> GVL_IO: mapeo fisico de E/S del TM241CE40T. Salidas transistor NPN:
+   Q_Interlock y Q_Brake_Enable requieren rele externo con cargas inductivas. </xhtml>
+          </documentation>
+        </globalVars>
+        <globalVars name="GVL_MODBUS">
+          <variable name="MB_IN_Heartbeat_Counter" address="%MW0">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 0: heartbeat del PC </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Control_Request" address="%MW1">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 1: PC solicita control. 0=FALSE </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Velocity" address="%MW2">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 2: mm/s con signo. Dependencia: driver Curtis; hasta entonces el PC debe escribir 0 </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_LowLight" address="%MW3">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 3: solo aplica en AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_HighLight" address="%MW4">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 4: solo aplica en AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_Position" address="%MW5">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 5: solo aplica en AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_Hazard" address="%MW6">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 6: solo aplica en AUTO, nunca anula el hazard por ESTOP </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_BlinkerL" address="%MW7">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 7: solo aplica en AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_IN_Req_BlinkerR" address="%MW8">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 8: solo aplica en AUTO </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_PLC_Heartbeat" address="%MW9">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 9: contador incremental del PLC </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_PLC_State" address="%MW10">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 10, signed: refleja Auto_State, -1..5, ver doc </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_PLC_Interlock" address="%MW11">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 11: refleja Q_Interlock, 0=FALSE </xhtml>
+            </documentation>
+          </variable>
+          <variable name="MW_PLC_EStop_Active" address="%MW12">
+            <type>
+              <INT />
+            </type>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 12: 1 si la seta esta pulsada </xhtml>
+            </documentation>
+          </variable>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="qualified_only" Value="" />
+              </Attributes>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+VAR_GLOBAL
+	(* Todas las variables de este GVL estan localizadas en %MW para que el
+	   servidor Modbus TCP embebido del M241 las exponga como holding
+	   registers en el mismo offset (0-based), acorde a plc_config.py del
+	   lado del PC. Los campos que conceptualmente son BOOL se codifican
+	   como INT (0=FALSE, distinto de 0=TRUE) porque un BOOL no puede
+	   localizarse en %MW (requiere %MX/bit), y el PC ya decidio tratar
+	   todo como holding register para no mezclar coils y registros. *)
+
+	MB_IN_Heartbeat_Counter AT %MW0  : INT;  (* reg 0: heartbeat del PC *)
+
+	(* --- ICD: PC -&gt; PLC --- *)
+	MW_IN_Control_Request   AT %MW1  : INT;  (* reg 1: PC solicita control. 0=FALSE *)
+	MW_IN_Velocity           AT %MW2  : INT;  (* reg 2: mm/s con signo. Dependencia: driver Curtis; hasta entonces el PC debe escribir 0 *)
+	MW_IN_Req_LowLight       AT %MW3  : INT;  (* reg 3: solo aplica en AUTO *)
+	MW_IN_Req_HighLight      AT %MW4  : INT;  (* reg 4: solo aplica en AUTO *)
+	MW_IN_Req_Position       AT %MW5  : INT;  (* reg 5: solo aplica en AUTO *)
+	MW_IN_Req_Hazard         AT %MW6  : INT;  (* reg 6: solo aplica en AUTO, nunca anula el hazard por ESTOP *)
+	MW_IN_Req_BlinkerL       AT %MW7  : INT;  (* reg 7: solo aplica en AUTO *)
+	MW_IN_Req_BlinkerR       AT %MW8  : INT;  (* reg 8: solo aplica en AUTO *)
+
+	(* --- ICD: PLC -&gt; PC --- *)
+	MW_PLC_Heartbeat    AT %MW9   : INT;  (* reg 9: contador incremental del PLC *)
+	MW_PLC_State        AT %MW10  : INT;  (* reg 10, signed: refleja Auto_State, -1..5, ver doc *)
+	MW_PLC_Interlock    AT %MW11  : INT;  (* reg 11: refleja Q_Interlock, 0=FALSE *)
+	MW_PLC_EStop_Active AT %MW12  : INT;  (* reg 12: 1 si la seta esta pulsada *)
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>ad301ffd-e8ee-4999-b94e-5e368a95f474</ObjectId>
+            </data>
+          </addData>
+        </globalVars>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="FB_Blinker" pouType="functionBlock">
+              <interface>
+                <inputVars>
+                  <variable name="Enable">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Period">
+                    <type>
+                      <TIME />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="TIME#500ms" />
+                    </initialValue>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Blinker
+VAR_INPUT
+    Enable: BOOL;
+    Period: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+    Q: BOOL;
+END_VAR
+VAR
+    Timer: TON;
+    TimerEnable: BOOL;
+    EnableEdge: R_TRIG;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+                <outputVars>
+                  <variable name="Q">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Blinker
+VAR_INPUT
+    Enable: BOOL;
+    Period: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+    Q: BOOL;
+END_VAR
+VAR
+    Timer: TON;
+    TimerEnable: BOOL;
+    EnableEdge: R_TRIG;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </outputVars>
+                <localVars>
+                  <variable name="Timer">
+                    <type>
+                      <derived name="TON" />
+                    </type>
+                  </variable>
+                  <variable name="TimerEnable">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="EnableEdge">
+                    <type>
+                      <derived name="R_TRIG" />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Blinker
+VAR_INPUT
+    Enable: BOOL;
+    Period: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+    Q: BOOL;
+END_VAR
+VAR
+    Timer: TON;
+    TimerEnable: BOOL;
+    EnableEdge: R_TRIG;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">EnableEdge(CLK := Enable);
+Timer(IN := TimerEnable, PT := Period);
+
+IF Enable THEN
+
+    IF EnableEdge.Q THEN
+        Q := TRUE;           // solo en el flanco de activacion: arranca en ON
+    END_IF;
+
+    IF NOT TimerEnable THEN
+        TimerEnable := TRUE; // (re)inicia el temporizador, cada periodo, sin tocar Q
+    END_IF;
+
+    IF Timer.Q THEN
+        Q := NOT Q;
+        TimerEnable := FALSE;
+    END_IF;
+
+ELSE
+    TimerEnable := FALSE;
+    Q := FALSE;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Blinker
+VAR_INPUT
+    Enable: BOOL;
+    Period: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+    Q: BOOL;
+END_VAR
+VAR
+    Timer: TON;
+    TimerEnable: BOOL;
+    EnableEdge: R_TRIG;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>6c2729b7-ffd4-49b6-8fd4-c296f0a15ef9</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="FB_Indicators" pouType="functionBlock">
+              <interface>
+                <inputVars>
+                  <variable name="Key">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Hazard_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IndicatorL_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IndicatorR_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Indicators
+VAR_INPUT
+	Key: BOOL;
+	Hazard_Btn: BOOL;
+	IndicatorL_Btn: BOOL;
+	IndicatorR_Btn: BOOL;
+END_VAR
+VAR_OUTPUT
+	Left_LED: BOOL;
+	Right_LED: BOOL;
+END_VAR
+VAR
+	Left_Blinker: FB_Blinker;
+	Right_Blinker: FB_Blinker;
+	Left_Blinker_On: BOOL;
+	Right_Blinker_On: BOOL;
+	Hazard_On: BOOL;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+                <outputVars>
+                  <variable name="Left_LED">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Right_LED">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Indicators
+VAR_INPUT
+	Key: BOOL;
+	Hazard_Btn: BOOL;
+	IndicatorL_Btn: BOOL;
+	IndicatorR_Btn: BOOL;
+END_VAR
+VAR_OUTPUT
+	Left_LED: BOOL;
+	Right_LED: BOOL;
+END_VAR
+VAR
+	Left_Blinker: FB_Blinker;
+	Right_Blinker: FB_Blinker;
+	Left_Blinker_On: BOOL;
+	Right_Blinker_On: BOOL;
+	Hazard_On: BOOL;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </outputVars>
+                <localVars>
+                  <variable name="Left_Blinker">
+                    <type>
+                      <derived name="FB_Blinker" />
+                    </type>
+                  </variable>
+                  <variable name="Right_Blinker">
+                    <type>
+                      <derived name="FB_Blinker" />
+                    </type>
+                  </variable>
+                  <variable name="Left_Blinker_On">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Right_Blinker_On">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Hazard_On">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Indicators
+VAR_INPUT
+	Key: BOOL;
+	Hazard_Btn: BOOL;
+	IndicatorL_Btn: BOOL;
+	IndicatorR_Btn: BOOL;
+END_VAR
+VAR_OUTPUT
+	Left_LED: BOOL;
+	Right_LED: BOOL;
+END_VAR
+VAR
+	Left_Blinker: FB_Blinker;
+	Right_Blinker: FB_Blinker;
+	Left_Blinker_On: BOOL;
+	Right_Blinker_On: BOOL;
+	Hazard_On: BOOL;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">if Key then
+    if Hazard_Btn then
+        Hazard_On := TRUE;
+        Right_Blinker_On := TRUE;
+        Left_Blinker_On := TRUE;
+    else
+        Hazard_On := FALSE;
+
+        if IndicatorL_Btn then
+            Left_Blinker_On := TRUE;
+        else
+            Left_Blinker_On := FALSE;
+        end_if;
+
+        if IndicatorR_Btn then
+            Right_Blinker_On := TRUE;
+        else
+            Right_Blinker_On := FALSE;
+        end_if;
+    end_if;
+else
+    Hazard_On := FALSE;
+    Left_Blinker_On := FALSE;
+    Right_Blinker_On := FALSE;
+end_if;
+
+
+Right_Blinker(
+    Enable := Right_Blinker_On,
+    Period := T#500ms
+);
+
+Left_Blinker(
+    Enable := Left_Blinker_On,
+    Period := T#500ms
+);
+
+Left_LED := Left_Blinker.Q;
+Right_LED := Right_Blinker.Q;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Indicators
+VAR_INPUT
+	Key: BOOL;
+	Hazard_Btn: BOOL;
+	IndicatorL_Btn: BOOL;
+	IndicatorR_Btn: BOOL;
+END_VAR
+VAR_OUTPUT
+	Left_LED: BOOL;
+	Right_LED: BOOL;
+END_VAR
+VAR
+	Left_Blinker: FB_Blinker;
+	Right_Blinker: FB_Blinker;
+	Left_Blinker_On: BOOL;
+	Right_Blinker_On: BOOL;
+	Hazard_On: BOOL;
+END_VAR
+</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>91a3e788-2d4e-4744-b8e0-b66968baa887</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="MAIN" pouType="program">
+              <interface>
+                <localVars>
+                  <variable name="IN_Light_Low">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I0 - Luces cortas</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Light_High">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I1 - Luces largas</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Horn_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I2 - Claxon pulsador</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Wiper_Down">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I3 - Limpia abajo</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Wiper_Up">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I4 - Limpia arriba</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Wiper_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I5 - Limpia pulsador</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_IndicatorL_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I6 - Intermitente izquierda</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_IndicatorR_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I7 - Intermitente derecha</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Auto_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I8 - Boton AUTO (selector mantenido: ON=Auto, OFF=Manual)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Light_Position">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I9 - Luz de posicion</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Lights_On">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I10 - General de luces (habilita cortas y largas)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Hazard_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I11 - Luz emergencia: hazard, funciona en cualquier estado incluido ESTOP/ERROR</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_FwdBtn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I12 - Boton marcha adelante (MANUAL)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_RevBtn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I13 - Boton marcha atras (MANUAL)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Handbrake">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I14 - Freno de mano (TRUE = puesto)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Reset_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I21 - Reset: limpia el enclavamiento de fallo AUTO (heartbeat perdido)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_EStop">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I22 - Seta de emergencia (NC: TRUE=seguro, FALSE=pulsada)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Key">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I23 - Llave (TRUE=contacto ON)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Accel_Btn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">I18 - Acelerador pulsado. Bloquea el Interlock mientras este activo
+(el Curtis entra en fallo irrecuperable por software si se concede
+Interlock con acelerador pulsado; ver GVL_IO para el detalle)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Control_Request">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">ICD PC-&gt;PLC: peticion de control autonomo</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Velocity">
+                    <type>
+                      <INT />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">ICD PC-&gt;PLC: velocidad medida real en mm/s (dependencia driver Curtis)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Req_LowLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">ICD PC-&gt;PLC: peticiones de luces, solo aplican en AUTO</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="IN_Req_HighLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IN_Req_Position">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IN_Req_Hazard">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IN_Req_BlinkerL">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="IN_Req_BlinkerR">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="OUT_Interlock">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q0 - Interlock al driver Curtis</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_Mode">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q1 - Modo activo: FALSE=MANUAL, TRUE=AUTO</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_Brake_Enable">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q2 - Habilita actuador freno automatico (pendiente de implementar)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_Brake_Dir">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q3 - Direccion actuador: FALSE=ABRIR, TRUE=CERRAR (pendiente de implementar)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_RGB_R">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q4 - Canal rojo LED RGB</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_RGB_G">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q5 - Canal verde LED RGB</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_RGB_B">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q6 - Canal azul LED RGB</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_Horn">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q7 - Claxon (pendiente de implementar)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_BrakeLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q8 - Luz de freno trasera (temporalmente atada a IN_Handbrake)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_ReverseLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q9 - Luz de marcha atras</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_RearStaticLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q10 - Luz trasera estatica (posicion trasera)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_HighLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q11 - Luces largas</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_LowLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q12 - Luces cortas</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_FrontStaticLight">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q13 - Luz delantera estatica (posicion delantera)</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_BlinkerR">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q14 - Intermitente derecho</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="OUT_BlinkerL">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">Q15 - Intermitente izquierdo</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="Indicators">
+                    <type>
+                      <derived name="FB_Indicators" />
+                    </type>
+                  </variable>
+                  <variable name="HeartbeatWD">
+                    <type>
+                      <derived name="FB_HeartbeatWatchdog" />
+                    </type>
+                  </variable>
+                  <variable name="Heartbeat_Lost">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Auto_State">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="-1" />
+                    </initialValue>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> -1 = ST_OFF, por si el PLC arranca con la llave ya quitada </xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="Auto_Timer">
+                    <type>
+                      <derived name="TON" />
+                    </type>
+                  </variable>
+                  <variable name="Auto_Fault">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Key_REdge">
+                    <type>
+                      <derived name="R_TRIG" />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> flanco de subida de IN_Key </xhtml>
+                    </documentation>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM MAIN
+VAR
+	///I0 - Luces cortas
+	IN_Light_Low: BOOL;
+	///I1 - Luces largas
+	IN_Light_High: BOOL;
+	///I2 - Claxon pulsador
+	IN_Horn_Btn: BOOL;
+	///I3 - Limpia abajo
+	IN_Wiper_Down: BOOL;
+	///I4 - Limpia arriba
+	IN_Wiper_Up: BOOL;
+	///I5 - Limpia pulsador
+	IN_Wiper_Btn: BOOL;
+	///I6 - Intermitente izquierda
+	IN_IndicatorL_Btn: BOOL;
+	///I7 - Intermitente derecha
+	IN_IndicatorR_Btn: BOOL;
+	///I8 - Boton AUTO (selector mantenido: ON=Auto, OFF=Manual)
+	IN_Auto_Btn: BOOL;
+	///I9 - Luz de posicion
+	IN_Light_Position: BOOL;
+	///I10 - General de luces (habilita cortas y largas)
+	IN_Lights_On: BOOL;
+	///I11 - Luz emergencia: hazard, funciona en cualquier estado incluido ESTOP/ERROR
+	IN_Hazard_Btn: BOOL;
+	///I12 - Boton marcha adelante (MANUAL)
+	IN_FwdBtn: BOOL;
+	///I13 - Boton marcha atras (MANUAL)
+	IN_RevBtn: BOOL;
+	///I14 - Freno de mano (TRUE = puesto)
+	IN_Handbrake: BOOL;
+	///I21 - Reset: limpia el enclavamiento de fallo AUTO (heartbeat perdido)
+	IN_Reset_Btn: BOOL;
+	///I22 - Seta de emergencia (NC: TRUE=seguro, FALSE=pulsada)
+	IN_EStop: BOOL;
+	///I23 - Llave (TRUE=contacto ON)
+	IN_Key: BOOL;
+	///I18 - Acelerador pulsado. Bloquea el Interlock mientras este activo
+	///(el Curtis entra en fallo irrecuperable por software si se concede
+	///Interlock con acelerador pulsado; ver GVL_IO para el detalle)
+	IN_Accel_Btn: BOOL;
+	///ICD PC-&gt;PLC: peticion de control autonomo
+	IN_Control_Request: BOOL;
+	///ICD PC-&gt;PLC: velocidad medida real en mm/s (dependencia driver Curtis)
+	IN_Velocity: INT;
+	///ICD PC-&gt;PLC: peticiones de luces, solo aplican en AUTO
+	IN_Req_LowLight: BOOL;
+	IN_Req_HighLight: BOOL;
+	IN_Req_Position: BOOL;
+	IN_Req_Hazard: BOOL;
+	IN_Req_BlinkerL: BOOL;
+	IN_Req_BlinkerR: BOOL;
+	///Q0 - Interlock al driver Curtis
+	OUT_Interlock: BOOL;
+	///Q1 - Modo activo: FALSE=MANUAL, TRUE=AUTO
+	OUT_Mode: BOOL;
+	///Q2 - Habilita actuador freno automatico (pendiente de implementar)
+	OUT_Brake_Enable: BOOL;
+	///Q3 - Direccion actuador: FALSE=ABRIR, TRUE=CERRAR (pendiente de implementar)
+	OUT_Brake_Dir: BOOL;
+	///Q4 - Canal rojo LED RGB
+	OUT_RGB_R: BOOL;
+	///Q5 - Canal verde LED RGB
+	OUT_RGB_G: BOOL;
+	///Q6 - Canal azul LED RGB
+	OUT_RGB_B: BOOL;
+	///Q7 - Claxon (pendiente de implementar)
+	OUT_Horn: BOOL;
+	///Q8 - Luz de freno trasera (temporalmente atada a IN_Handbrake)
+	OUT_BrakeLight: BOOL;
+	///Q9 - Luz de marcha atras
+	OUT_ReverseLight: BOOL;
+	///Q10 - Luz trasera estatica (posicion trasera)
+	OUT_RearStaticLight: BOOL;
+	///Q11 - Luces largas
+	OUT_HighLight: BOOL;
+	///Q12 - Luces cortas
+	OUT_LowLight: BOOL;
+	///Q13 - Luz delantera estatica (posicion delantera)
+	OUT_FrontStaticLight: BOOL;
+	///Q14 - Intermitente derecho
+	OUT_BlinkerR: BOOL;
+	///Q15 - Intermitente izquierdo
+	OUT_BlinkerL: BOOL;
+	Indicators: FB_Indicators;
+	HeartbeatWD: FB_HeartbeatWatchdog;
+	Heartbeat_Lost: BOOL;
+	Auto_State: INT := -1;   (* -1 = ST_OFF, por si el PLC arranca con la llave ya quitada *)
+	Auto_Timer: TON;
+	Auto_Fault: BOOL;
+	Key_REdge: R_TRIG;   (* flanco de subida de IN_Key *)
+END_VAR
+VAR CONSTANT
+	ST_OFF: INT := -1;          (* llave quitada, fuera de la maquina MANUAL/AUTO *)
+	ST_MANUAL: INT := 0;
+	ST_ENTERING_AUTO: INT := 1;
+	ST_AUTO: INT := 2;
+	ST_ENTERING_MANUAL: INT := 3;
+	ST_AUTO_FAULT: INT := 4;
+	ST_AUTO_SELECTOR_FAULT: INT := 5;  (* selector ya en ON al arrancar/meter llave *)
+	VELOCITY_ZERO_THRESHOLD: INT := 5;  (* mm/s, ajustar segun ruido del sensor *)
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </localVars>
+                <localVars constant="true">
+                  <variable name="ST_OFF">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="-1" />
+                    </initialValue>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> llave quitada, fuera de la maquina MANUAL/AUTO </xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="ST_MANUAL">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="0" />
+                    </initialValue>
+                  </variable>
+                  <variable name="ST_ENTERING_AUTO">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="1" />
+                    </initialValue>
+                  </variable>
+                  <variable name="ST_AUTO">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="2" />
+                    </initialValue>
+                  </variable>
+                  <variable name="ST_ENTERING_MANUAL">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="3" />
+                    </initialValue>
+                  </variable>
+                  <variable name="ST_AUTO_FAULT">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="4" />
+                    </initialValue>
+                  </variable>
+                  <variable name="ST_AUTO_SELECTOR_FAULT">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="5" />
+                    </initialValue>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> selector ya en ON al arrancar/meter llave </xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="VELOCITY_ZERO_THRESHOLD">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="5" />
+                    </initialValue>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm/s, ajustar segun ruido del sensor </xhtml>
+                    </documentation>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM MAIN
+VAR
+	///I0 - Luces cortas
+	IN_Light_Low: BOOL;
+	///I1 - Luces largas
+	IN_Light_High: BOOL;
+	///I2 - Claxon pulsador
+	IN_Horn_Btn: BOOL;
+	///I3 - Limpia abajo
+	IN_Wiper_Down: BOOL;
+	///I4 - Limpia arriba
+	IN_Wiper_Up: BOOL;
+	///I5 - Limpia pulsador
+	IN_Wiper_Btn: BOOL;
+	///I6 - Intermitente izquierda
+	IN_IndicatorL_Btn: BOOL;
+	///I7 - Intermitente derecha
+	IN_IndicatorR_Btn: BOOL;
+	///I8 - Boton AUTO (selector mantenido: ON=Auto, OFF=Manual)
+	IN_Auto_Btn: BOOL;
+	///I9 - Luz de posicion
+	IN_Light_Position: BOOL;
+	///I10 - General de luces (habilita cortas y largas)
+	IN_Lights_On: BOOL;
+	///I11 - Luz emergencia: hazard, funciona en cualquier estado incluido ESTOP/ERROR
+	IN_Hazard_Btn: BOOL;
+	///I12 - Boton marcha adelante (MANUAL)
+	IN_FwdBtn: BOOL;
+	///I13 - Boton marcha atras (MANUAL)
+	IN_RevBtn: BOOL;
+	///I14 - Freno de mano (TRUE = puesto)
+	IN_Handbrake: BOOL;
+	///I21 - Reset: limpia el enclavamiento de fallo AUTO (heartbeat perdido)
+	IN_Reset_Btn: BOOL;
+	///I22 - Seta de emergencia (NC: TRUE=seguro, FALSE=pulsada)
+	IN_EStop: BOOL;
+	///I23 - Llave (TRUE=contacto ON)
+	IN_Key: BOOL;
+	///I18 - Acelerador pulsado. Bloquea el Interlock mientras este activo
+	///(el Curtis entra en fallo irrecuperable por software si se concede
+	///Interlock con acelerador pulsado; ver GVL_IO para el detalle)
+	IN_Accel_Btn: BOOL;
+	///ICD PC-&gt;PLC: peticion de control autonomo
+	IN_Control_Request: BOOL;
+	///ICD PC-&gt;PLC: velocidad medida real en mm/s (dependencia driver Curtis)
+	IN_Velocity: INT;
+	///ICD PC-&gt;PLC: peticiones de luces, solo aplican en AUTO
+	IN_Req_LowLight: BOOL;
+	IN_Req_HighLight: BOOL;
+	IN_Req_Position: BOOL;
+	IN_Req_Hazard: BOOL;
+	IN_Req_BlinkerL: BOOL;
+	IN_Req_BlinkerR: BOOL;
+	///Q0 - Interlock al driver Curtis
+	OUT_Interlock: BOOL;
+	///Q1 - Modo activo: FALSE=MANUAL, TRUE=AUTO
+	OUT_Mode: BOOL;
+	///Q2 - Habilita actuador freno automatico (pendiente de implementar)
+	OUT_Brake_Enable: BOOL;
+	///Q3 - Direccion actuador: FALSE=ABRIR, TRUE=CERRAR (pendiente de implementar)
+	OUT_Brake_Dir: BOOL;
+	///Q4 - Canal rojo LED RGB
+	OUT_RGB_R: BOOL;
+	///Q5 - Canal verde LED RGB
+	OUT_RGB_G: BOOL;
+	///Q6 - Canal azul LED RGB
+	OUT_RGB_B: BOOL;
+	///Q7 - Claxon (pendiente de implementar)
+	OUT_Horn: BOOL;
+	///Q8 - Luz de freno trasera (temporalmente atada a IN_Handbrake)
+	OUT_BrakeLight: BOOL;
+	///Q9 - Luz de marcha atras
+	OUT_ReverseLight: BOOL;
+	///Q10 - Luz trasera estatica (posicion trasera)
+	OUT_RearStaticLight: BOOL;
+	///Q11 - Luces largas
+	OUT_HighLight: BOOL;
+	///Q12 - Luces cortas
+	OUT_LowLight: BOOL;
+	///Q13 - Luz delantera estatica (posicion delantera)
+	OUT_FrontStaticLight: BOOL;
+	///Q14 - Intermitente derecho
+	OUT_BlinkerR: BOOL;
+	///Q15 - Intermitente izquierdo
+	OUT_BlinkerL: BOOL;
+	Indicators: FB_Indicators;
+	HeartbeatWD: FB_HeartbeatWatchdog;
+	Heartbeat_Lost: BOOL;
+	Auto_State: INT := -1;   (* -1 = ST_OFF, por si el PLC arranca con la llave ya quitada *)
+	Auto_Timer: TON;
+	Auto_Fault: BOOL;
+	Key_REdge: R_TRIG;   (* flanco de subida de IN_Key *)
+END_VAR
+VAR CONSTANT
+	ST_OFF: INT := -1;          (* llave quitada, fuera de la maquina MANUAL/AUTO *)
+	ST_MANUAL: INT := 0;
+	ST_ENTERING_AUTO: INT := 1;
+	ST_AUTO: INT := 2;
+	ST_ENTERING_MANUAL: INT := 3;
+	ST_AUTO_FAULT: INT := 4;
+	ST_AUTO_SELECTOR_FAULT: INT := 5;  (* selector ya en ON al arrancar/meter llave *)
+	VELOCITY_ZERO_THRESHOLD: INT := 5;  (* mm/s, ajustar segun ruido del sensor *)
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IN_Light_Low       := GVL_IO.I_Light_Low;
+IN_Light_High      := GVL_IO.I_Light_High;
+IN_Horn_Btn        := GVL_IO.I_Horn_Btn;
+IN_IndicatorL_Btn  := GVL_IO.I_IndicatorL_Btn;
+IN_IndicatorR_Btn  := GVL_IO.I_IndicatorR_Btn;
+IN_Auto_Btn        := GVL_IO.I_Auto_Btn;
+IN_Light_Position  := GVL_IO.I_Light_Position;
+IN_Lights_On       := GVL_IO.I_Lights_On;
+IN_Hazard_Btn      := GVL_IO.I_Hazard_Btn;
+IN_FwdBtn          := GVL_IO.I_FwdBtn;
+IN_RevBtn          := GVL_IO.I_RevBtn;
+IN_Handbrake       := GVL_IO.I_Handbrake;
+IN_Reset_Btn       := GVL_IO.I_Reset_Btn;
+IN_EStop           := GVL_IO.I_EStop;
+IN_Key             := GVL_IO.I_Key;
+IN_Accel_Btn       := GVL_IO.I_Accel_Btn;
+
+(* --- ICD PC-&gt;PLC: copia de registros Modbus.
+   Los campos booleanos viajan como INT (0=FALSE, distinto de 0=TRUE)
+   porque van localizados en %MW (holding register), y un BOOL no puede
+   declararse AT %MW -- ver GVL_MODBUS. *)
+IN_Control_Request := GVL_MODBUS.MW_IN_Control_Request &lt;&gt; 0;
+IN_Velocity         := GVL_MODBUS.MW_IN_Velocity;
+IN_Req_LowLight     := GVL_MODBUS.MW_IN_Req_LowLight &lt;&gt; 0;
+IN_Req_HighLight    := GVL_MODBUS.MW_IN_Req_HighLight &lt;&gt; 0;
+IN_Req_Position     := GVL_MODBUS.MW_IN_Req_Position &lt;&gt; 0;
+IN_Req_Hazard       := GVL_MODBUS.MW_IN_Req_Hazard &lt;&gt; 0;
+IN_Req_BlinkerL     := GVL_MODBUS.MW_IN_Req_BlinkerL &lt;&gt; 0;
+IN_Req_BlinkerR     := GVL_MODBUS.MW_IN_Req_BlinkerR &lt;&gt; 0;
+
+(* Salida de ST_OFF: segun posicion del selector, va a MANUAL o a SELECTOR_FAULT *)
+Key_REdge(CLK := IN_Key);
+IF Key_REdge.Q THEN
+    IF IN_Auto_Btn THEN
+        Auto_State := ST_AUTO_SELECTOR_FAULT;
+    ELSE
+        Auto_State := ST_MANUAL;
+    END_IF;
+END_IF;
+
+IF IN_Key THEN
+    (* MODO ENCENDIDO *)
+    IF NOT IN_EStop THEN
+        (* Seta pulsada (NC, FALSE=pulsada): prioridad maxima dentro del modo encendido - ERROR *)
+        OUT_Interlock := FALSE;
+        OUT_Mode := FALSE;
+        OUT_RGB_R := TRUE;
+        OUT_RGB_G := FALSE;
+        OUT_RGB_B := FALSE;
+    ELSE
+        (* Seta no pulsada: aqui ira MANUAL/AUTO, freno, luces normales *)
+        HeartbeatWD(
+            Counter := GVL_MODBUS.MB_IN_Heartbeat_Counter,
+            Timeout := T#500ms
+        );
+        Heartbeat_Lost := HeartbeatWD.Lost;
+
+        Auto_Timer(
+            IN := (Auto_State = ST_ENTERING_AUTO) OR (Auto_State = ST_ENTERING_MANUAL),
+            PT := T#500ms
+        );
+
+        CASE Auto_State OF
+            ST_MANUAL:
+                OUT_Mode := FALSE;
+                (* Sin Interlock con freno de mano o acelerador pulsados (evita fallo del Curtis) *)
+                OUT_Interlock := NOT IN_Handbrake;
+                Auto_Fault := FALSE;
+                IF IN_Auto_Btn AND NOT Heartbeat_Lost AND NOT IN_Handbrake AND NOT IN_FwdBtn AND NOT IN_RevBtn THEN
+                    Auto_State := ST_ENTERING_AUTO;
+                END_IF;
+
+            ST_ENTERING_AUTO:
+                OUT_Mode := TRUE;
+                OUT_Interlock := FALSE;
+                (* ICD: requiere Control_Request y velocidad~0 confirmados por el PC *)
+                IF Heartbeat_Lost THEN
+                    Auto_State := ST_AUTO_FAULT;
+                ELSIF Auto_Timer.Q AND IN_Control_Request AND (ABS(IN_Velocity) &lt;= VELOCITY_ZERO_THRESHOLD) THEN
+                    Auto_State := ST_AUTO;
+                END_IF;
+
+            ST_AUTO:
+                OUT_Mode := TRUE;
+                (* Sin Interlock con freno de mano puesto; acelerador no aplica (traccion via PC) *)
+                OUT_Interlock := NOT IN_Handbrake;
+                Auto_Fault := FALSE;
+                (* No se sale de AUTO por velocidad &lt;&gt; 0, eso es marcha normal *)
+                IF Heartbeat_Lost THEN
+                    Auto_State := ST_AUTO_FAULT;
+                ELSIF (NOT IN_Auto_Btn) OR (NOT IN_Control_Request) THEN
+                    Auto_State := ST_ENTERING_MANUAL;
+                END_IF;
+
+            ST_ENTERING_MANUAL:
+                OUT_Mode := FALSE;
+                OUT_Interlock := FALSE;
+                IF Auto_Timer.Q THEN
+                    Auto_State := ST_MANUAL;
+                END_IF;
+
+            ST_AUTO_FAULT:
+                OUT_Mode := FALSE;
+                OUT_Interlock := FALSE;
+                Auto_Fault := TRUE;
+                IF IN_Reset_Btn THEN
+                    Auto_State := ST_MANUAL;
+                END_IF;
+
+            ST_AUTO_SELECTOR_FAULT:
+                (* Solo sale bajando el selector a OFF, no vale el reset *)
+                OUT_Mode := FALSE;
+                OUT_Interlock := FALSE;
+                Auto_Fault := TRUE;
+                IF NOT IN_Auto_Btn THEN
+                    Auto_State := ST_MANUAL;
+                END_IF;
+
+        END_CASE;
+
+        IF Auto_Fault THEN
+            (* Rojo: error *)
+            OUT_RGB_R := TRUE;
+            OUT_RGB_G := FALSE;
+            OUT_RGB_B := FALSE;
+        ELSIF OUT_Mode THEN
+            (* Azul: modo automatico *)
+            OUT_RGB_R := FALSE;
+            OUT_RGB_G := FALSE;
+            OUT_RGB_B := TRUE;
+        ELSE
+            (* Verde: modo manual *)
+            OUT_RGB_R := FALSE;
+            OUT_RGB_G := TRUE;
+            OUT_RGB_B := FALSE;
+        END_IF;
+
+        (* Freno automatico: pendiente, no se implementa de momento *)
+    END_IF;
+
+    (* ICD: en AUTO el PC controla luces; hazard por ESTOP tiene prioridad absoluta *)
+    Indicators(
+        Key := IN_Key,
+        Hazard_Btn := IN_Hazard_Btn OR NOT IN_EStop OR (Auto_State = ST_AUTO AND IN_Req_Hazard),
+        IndicatorL_Btn := IN_IndicatorL_Btn OR (Auto_State = ST_AUTO AND IN_Req_BlinkerL),
+        IndicatorR_Btn := IN_IndicatorR_Btn OR (Auto_State = ST_AUTO AND IN_Req_BlinkerR)
+    );
+    OUT_BlinkerL := Indicators.Left_LED;
+    OUT_BlinkerR := Indicators.Right_LED;
+
+    IF Auto_State = ST_AUTO THEN
+        OUT_LowLight := IN_Req_LowLight;
+        OUT_HighLight := IN_Req_HighLight;
+        OUT_FrontStaticLight := IN_Req_Position OR OUT_LowLight;
+        OUT_RearStaticLight := IN_Req_Position OR OUT_LowLight;
+    ELSE
+        OUT_LowLight := IN_Lights_On AND (IN_Light_Low OR IN_Light_High);
+        OUT_HighLight := IN_Lights_On AND IN_Light_High;
+        OUT_FrontStaticLight := IN_Light_Position OR OUT_LowLight;
+        OUT_RearStaticLight := IN_Light_Position OR OUT_LowLight;
+    END_IF;
+    OUT_BrakeLight := IN_Handbrake;
+    OUT_ReverseLight := IN_RevBtn;
+
+ELSE
+    (* MODO APAGADO: todo a estado seguro. Auto_State -&gt; ST_OFF (no MANUAL) *)
+    OUT_Interlock := FALSE;
+    OUT_Mode := FALSE;
+    OUT_Brake_Enable := FALSE;
+    OUT_Brake_Dir := FALSE;
+    OUT_RGB_R := FALSE;
+    OUT_RGB_G := FALSE;
+    OUT_RGB_B := FALSE;
+    OUT_Horn := FALSE;
+    OUT_BrakeLight := FALSE;
+    OUT_ReverseLight := FALSE;
+    OUT_RearStaticLight := FALSE;
+    OUT_HighLight := FALSE;
+    OUT_LowLight := FALSE;
+    OUT_FrontStaticLight := FALSE;
+    OUT_BlinkerR := FALSE;
+    OUT_BlinkerL := FALSE;
+    Heartbeat_Lost := FALSE;
+    Auto_Fault := FALSE;
+    Auto_State := ST_OFF;
+END_IF;
+
+GVL_IO.Q_Interlock        := OUT_Interlock;
+GVL_IO.Q_Mode             := OUT_Mode;
+GVL_IO.Q_Brake_Enable     := OUT_Brake_Enable;
+GVL_IO.Q_Brake_Dir        := OUT_Brake_Dir;
+GVL_IO.Q_RGB_R            := OUT_RGB_R;
+GVL_IO.Q_RGB_G            := OUT_RGB_G;
+GVL_IO.Q_RGB_B            := OUT_RGB_B;
+GVL_IO.Q_Horn             := OUT_Horn;
+GVL_IO.Q_BrakeLight       := OUT_BrakeLight;
+GVL_IO.Q_ReverseLight     := OUT_ReverseLight;
+GVL_IO.Q_RearStaticLight  := OUT_RearStaticLight;
+GVL_IO.Q_HighLight        := OUT_HighLight;
+GVL_IO.Q_LowLight         := OUT_LowLight;
+GVL_IO.Q_FrontStaticLight := OUT_FrontStaticLight;
+GVL_IO.Q_BlinkerR         := OUT_BlinkerR;
+GVL_IO.Q_BlinkerL         := OUT_BlinkerL;
+
+(* --- ICD PLC-&gt;PC: broadcast de estado.
+   Interlock/EStop se codifican como INT (0/1): mismo motivo que arriba,
+   van en %MW y un BOOL no puede localizarse ahi. SEL(G, IN0, IN1)
+   devuelve IN1 si G=TRUE, si no IN0 -- funcion estandar IEC 61131-3. *)
+GVL_MODBUS.MW_PLC_Heartbeat    := GVL_MODBUS.MW_PLC_Heartbeat + 1;
+GVL_MODBUS.MW_PLC_State        := Auto_State;
+GVL_MODBUS.MW_PLC_Interlock    := SEL(OUT_Interlock, 0, 1);
+GVL_MODBUS.MW_PLC_EStop_Active := SEL(NOT IN_EStop, 0, 1);</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM MAIN
+VAR
+	///I0 - Luces cortas
+	IN_Light_Low: BOOL;
+	///I1 - Luces largas
+	IN_Light_High: BOOL;
+	///I2 - Claxon pulsador
+	IN_Horn_Btn: BOOL;
+	///I3 - Limpia abajo
+	IN_Wiper_Down: BOOL;
+	///I4 - Limpia arriba
+	IN_Wiper_Up: BOOL;
+	///I5 - Limpia pulsador
+	IN_Wiper_Btn: BOOL;
+	///I6 - Intermitente izquierda
+	IN_IndicatorL_Btn: BOOL;
+	///I7 - Intermitente derecha
+	IN_IndicatorR_Btn: BOOL;
+	///I8 - Boton AUTO (selector mantenido: ON=Auto, OFF=Manual)
+	IN_Auto_Btn: BOOL;
+	///I9 - Luz de posicion
+	IN_Light_Position: BOOL;
+	///I10 - General de luces (habilita cortas y largas)
+	IN_Lights_On: BOOL;
+	///I11 - Luz emergencia: hazard, funciona en cualquier estado incluido ESTOP/ERROR
+	IN_Hazard_Btn: BOOL;
+	///I12 - Boton marcha adelante (MANUAL)
+	IN_FwdBtn: BOOL;
+	///I13 - Boton marcha atras (MANUAL)
+	IN_RevBtn: BOOL;
+	///I14 - Freno de mano (TRUE = puesto)
+	IN_Handbrake: BOOL;
+	///I21 - Reset: limpia el enclavamiento de fallo AUTO (heartbeat perdido)
+	IN_Reset_Btn: BOOL;
+	///I22 - Seta de emergencia (NC: TRUE=seguro, FALSE=pulsada)
+	IN_EStop: BOOL;
+	///I23 - Llave (TRUE=contacto ON)
+	IN_Key: BOOL;
+	///I18 - Acelerador pulsado. Bloquea el Interlock mientras este activo
+	///(el Curtis entra en fallo irrecuperable por software si se concede
+	///Interlock con acelerador pulsado; ver GVL_IO para el detalle)
+	IN_Accel_Btn: BOOL;
+	///ICD PC-&gt;PLC: peticion de control autonomo
+	IN_Control_Request: BOOL;
+	///ICD PC-&gt;PLC: velocidad medida real en mm/s (dependencia driver Curtis)
+	IN_Velocity: INT;
+	///ICD PC-&gt;PLC: peticiones de luces, solo aplican en AUTO
+	IN_Req_LowLight: BOOL;
+	IN_Req_HighLight: BOOL;
+	IN_Req_Position: BOOL;
+	IN_Req_Hazard: BOOL;
+	IN_Req_BlinkerL: BOOL;
+	IN_Req_BlinkerR: BOOL;
+	///Q0 - Interlock al driver Curtis
+	OUT_Interlock: BOOL;
+	///Q1 - Modo activo: FALSE=MANUAL, TRUE=AUTO
+	OUT_Mode: BOOL;
+	///Q2 - Habilita actuador freno automatico (pendiente de implementar)
+	OUT_Brake_Enable: BOOL;
+	///Q3 - Direccion actuador: FALSE=ABRIR, TRUE=CERRAR (pendiente de implementar)
+	OUT_Brake_Dir: BOOL;
+	///Q4 - Canal rojo LED RGB
+	OUT_RGB_R: BOOL;
+	///Q5 - Canal verde LED RGB
+	OUT_RGB_G: BOOL;
+	///Q6 - Canal azul LED RGB
+	OUT_RGB_B: BOOL;
+	///Q7 - Claxon (pendiente de implementar)
+	OUT_Horn: BOOL;
+	///Q8 - Luz de freno trasera (temporalmente atada a IN_Handbrake)
+	OUT_BrakeLight: BOOL;
+	///Q9 - Luz de marcha atras
+	OUT_ReverseLight: BOOL;
+	///Q10 - Luz trasera estatica (posicion trasera)
+	OUT_RearStaticLight: BOOL;
+	///Q11 - Luces largas
+	OUT_HighLight: BOOL;
+	///Q12 - Luces cortas
+	OUT_LowLight: BOOL;
+	///Q13 - Luz delantera estatica (posicion delantera)
+	OUT_FrontStaticLight: BOOL;
+	///Q14 - Intermitente derecho
+	OUT_BlinkerR: BOOL;
+	///Q15 - Intermitente izquierdo
+	OUT_BlinkerL: BOOL;
+	Indicators: FB_Indicators;
+	HeartbeatWD: FB_HeartbeatWatchdog;
+	Heartbeat_Lost: BOOL;
+	Auto_State: INT := -1;   (* -1 = ST_OFF, por si el PLC arranca con la llave ya quitada *)
+	Auto_Timer: TON;
+	Auto_Fault: BOOL;
+	Key_REdge: R_TRIG;   (* flanco de subida de IN_Key *)
+END_VAR
+VAR CONSTANT
+	ST_OFF: INT := -1;          (* llave quitada, fuera de la maquina MANUAL/AUTO *)
+	ST_MANUAL: INT := 0;
+	ST_ENTERING_AUTO: INT := 1;
+	ST_AUTO: INT := 2;
+	ST_ENTERING_MANUAL: INT := 3;
+	ST_AUTO_FAULT: INT := 4;
+	ST_AUTO_SELECTOR_FAULT: INT := 5;  (* selector ya en ON al arrancar/meter llave *)
+	VELOCITY_ZERO_THRESHOLD: INT := 5;  (* mm/s, ajustar segun ruido del sensor *)
+END_VAR
+</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>c848c993-6d5d-4dde-ac06-234197ae135c</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="FB_HeartbeatWatchdog" pouType="functionBlock">
+              <interface>
+                <inputVars>
+                  <variable name="Counter">
+                    <type>
+                      <DINT />
+                    </type>
+                  </variable>
+                  <variable name="Timeout">
+                    <type>
+                      <TIME />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="TIME#500ms" />
+                    </initialValue>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_HeartbeatWatchdog
+VAR_INPUT
+	Counter: DINT;
+	Timeout: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+	Lost: BOOL;
+END_VAR
+VAR
+	Last_Counter: DINT;
+	Stale: BOOL;
+	Timer: TON;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+                <outputVars>
+                  <variable name="Lost">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_HeartbeatWatchdog
+VAR_INPUT
+	Counter: DINT;
+	Timeout: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+	Lost: BOOL;
+END_VAR
+VAR
+	Last_Counter: DINT;
+	Stale: BOOL;
+	Timer: TON;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </outputVars>
+                <localVars>
+                  <variable name="Last_Counter">
+                    <type>
+                      <DINT />
+                    </type>
+                  </variable>
+                  <variable name="Stale">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Timer">
+                    <type>
+                      <derived name="TON" />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_HeartbeatWatchdog
+VAR_INPUT
+	Counter: DINT;
+	Timeout: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+	Lost: BOOL;
+END_VAR
+VAR
+	Last_Counter: DINT;
+	Stale: BOOL;
+	Timer: TON;
+END_VAR
+</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF Counter &lt;&gt; Last_Counter THEN
+    Last_Counter := Counter;
+    Stale := FALSE;
+ELSE
+    Stale := TRUE;
+END_IF;
+
+Timer(IN := Stale, PT := Timeout);
+
+Lost := Timer.Q;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_HeartbeatWatchdog
+VAR_INPUT
+	Counter: DINT;
+	Timeout: TIME := T#500ms;
+END_VAR
+VAR_OUTPUT
+	Lost: BOOL;
+END_VAR
+VAR
+	Last_Counter: DINT;
+	Stale: BOOL;
+	Timer: TON;
+END_VAR
+</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>30662fcb-77fd-4e69-842a-4ed58f667d28</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+            <Libraries>
+              <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+              <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Standard, 3.5.18.0 (System)" />
+              <Library Name="#Util" Namespace="Util" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Util, 3.5.19.0 (System)" />
+              <Library Name="#SE_PLCSystem" Namespace="SEC" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="M241 PLCSystem, 1.0.2.4 (Schneider Electric)" />
+              <Library Name="#SE_PLCCommunication" Namespace="SEN" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="PLCCommunication, 1.0.5.0 (Schneider Electric)" />
+              <Library Name="#SE_RelocationTable" Namespace="SEC_RELOC" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Relocation Table, 1.0.3.0 (Schneider Electric)" />
+              <Library Name="M241 HSC, 1.0.1.0 (Schneider Electric)" Namespace="SEC_HSC" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" />
+              <Library Name="M241 PTOPWM, 1.0.1.0 (Schneider Electric)" Namespace="SEC_PTOPWM" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" />
+              <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+              <PlaceholderRedirections>
+                <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                <PlaceholderRedirection Placeholder="MemoryBlockManager" Redirection="Memory Block Manager, 3.5.20.0 (CODESYS)" />
+                <PlaceholderRedirection Placeholder="RSMUtility" Redirection="RSM Utility, 3.5.20.0 (CODESYS)" />
+              </PlaceholderRedirections>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>d98cf8bd-46c9-4a44-8928-8f0151d65d80</ObjectId>
+                </data>
+              </addData>
+            </Libraries>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>9cfd364a-4866-4937-a620-f39b5c7ee088</ObjectId>
+          </data>
+        </addData>
+      </resource>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Application" ObjectId="9cfd364a-4866-4937-a620-f39b5c7ee088">
+          <Object Name="FB_Blinker" ObjectId="6c2729b7-ffd4-49b6-8fd4-c296f0a15ef9" />
+          <Object Name="MAST" ObjectId="46380e6b-5c56-49b2-826b-37e404ee095d" />
+          <Object Name="Library Manager" ObjectId="d98cf8bd-46c9-4a44-8928-8f0151d65d80" />
+          <Object Name="FB_Indicators" ObjectId="91a3e788-2d4e-4744-b8e0-b66968baa887" />
+          <Object Name="MAIN" ObjectId="c848c993-6d5d-4dde-ac06-234197ae135c" />
+          <Object Name="GVL_IO" ObjectId="6d0e24fd-8fd3-454b-be03-280ff9c89a11" />
+          <Object Name="GVL_MODBUS" ObjectId="ad301ffd-e8ee-4999-b94e-5e368a95f474" />
+          <Object Name="FB_HeartbeatWatchdog" ObjectId="30662fcb-77fd-4e69-842a-4ed58f667d28" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
