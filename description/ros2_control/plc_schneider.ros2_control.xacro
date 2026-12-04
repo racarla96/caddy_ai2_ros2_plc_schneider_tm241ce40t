@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="plc_schneider_ros2_control" params="name ip_address port:=502">
+
+    <ros2_control name="${name}" type="system">
+
+      <hardware>
+        <plugin>caddy_ai2_ros2_plc_schneider_tm241ce40t/PlcSchneiderHardware</plugin>
+        <param name="ip_address">${ip_address}</param>
+        <param name="port">${port}</param>
+      </hardware>
+
+      <!-- Interface names match the GVL_MODBUS holding-register map 1:1,
+           see project_machine_expert/ and HOW_IT_WORKS.md. -->
+      <gpio name="plc_io">
+        <command_interface name="control_request"/>
+        <command_interface name="velocity"/>
+        <command_interface name="req_low_light"/>
+        <command_interface name="req_high_light"/>
+        <command_interface name="req_position"/>
+        <command_interface name="req_hazard"/>
+        <command_interface name="req_blinker_l"/>
+        <command_interface name="req_blinker_r"/>
+        <state_interface name="plc_heartbeat"/>
+        <state_interface name="plc_state"/>
+        <state_interface name="interlock"/>
+        <state_interface name="estop_active"/>
+      </gpio>
+
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>

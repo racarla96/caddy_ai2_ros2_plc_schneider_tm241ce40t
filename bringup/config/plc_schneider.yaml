@@ -1,0 +1,27 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz -- well above the PLC's 500 ms heartbeat timeout
+
+plc_schneider_gpio_controller:
+  ros__parameters:
+    type: gpio_controllers/GpioCommandController
+    gpios:
+      - plc_io
+    command_interfaces:
+      plc_io:
+        - interfaces:
+            - control_request
+            - velocity
+            - req_low_light
+            - req_high_light
+            - req_position
+            - req_hazard
+            - req_blinker_l
+            - req_blinker_r
+    state_interfaces:
+      plc_io:
+        - interfaces:
+            - plc_heartbeat
+            - plc_state
+            - interlock
+            - estop_active

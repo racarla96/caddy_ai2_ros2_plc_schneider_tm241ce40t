@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="plc_schneider_tm241ce40t">
+  <xacro:arg name="ip_address" default="192.168.1.10" />
+  <xacro:arg name="port" default="502" />
+
+  <xacro:include filename="$(find caddy_ai2_ros2_plc_schneider_tm241ce40t)/ros2_control/plc_schneider.ros2_control.xacro" />
+
+  <!-- Used for fixing the robot in robot_state_publisher; this package has
+       no kinematic chain, it only carries a ros2_control <system> tag. -->
+  <link name="world"/>
+
+  <xacro:plc_schneider_ros2_control
+    name="plc_schneider_tm241ce40t"
+    ip_address="$(arg ip_address)"
+    port="$(arg port)"/>
+
+</robot>
