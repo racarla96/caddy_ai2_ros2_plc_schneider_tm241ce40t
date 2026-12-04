@@ -26,10 +26,11 @@
 |---|---|---|
 | PLC program (Machine Expert) | ✅ | near-final; `project_machine_expert/` |
 | `PlcSchneiderHardware` (hardware_interface) | 🚧 | builds clean (2026-12-04), not run against the real PLC |
-| `description/` xacro (ros2_control + urdf) | ✅ | `xacro` + `check_urdf` pass (2026-12-04) |
+| `description/` xacro (ros2_control + urdf) | ✅ | `xacro` + `check_urdf` pass, now an automated pytest (`test/test_urdf_xacro.py`), confirmed 2026-12-04 |
+| Automated unit tests (`test/test_modbus_conversions.cpp`) | ✅ | 8/8 gtest cases pass (2026-12-04) — pure conversion logic only, no PLC/Modbus involved |
 | `bringup/` config + launch | 🚧 | written, not run (depends on the real PLC) |
 | Build in a colcon workspace | ✅ | confirmed 2026-12-04 in a scratch workspace (ROS 2 Jazzy, libmodbus 3.1.10); not yet built inside the actual project workspace |
-| Wired as a submodule of `robot/lowlevel` | ❌ | not done — repo still standalone on GitHub |
+| Wired as a submodule of `robot/lowlevel` | ✅ | done 2026-12-04, tracking the repo's `main` branch |
 | Bring-up against the real PLC | ❌ | not started |
 | Integration with traction driver (`control_request`/`velocity`) | ❌ | blocked, Curtis traction driver port doesn't exist yet |
 

@@ -63,6 +63,20 @@ install(TARGETS ${PROJECT_NAME}
   RUNTIME DESTINATION bin
 )
 
+if(BUILD_TESTING)
+  # Pure logic (no PLC/Modbus/controller_manager involved), see
+  # hardware/include/.../modbus_conversions.hpp and HOW_IT_WORKS.md.
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_modbus_conversions test/test_modbus_conversions.cpp)
+  target_include_directories(test_modbus_conversions PRIVATE
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/hardware/include>
+  )
+
+  # xacro/URDF sanity, see TODOs.md "Step 1 -- xacro sanity".
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_plc_schneider_urdf_xacro test/test_urdf_xacro.py)
+endif()
+
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
 ament_package()

@@ -27,6 +27,18 @@ colcon build --packages-select caddy_ai2_ros2_plc_schneider_tm241ce40t
 source install/setup.bash
 ```
 
+## Running the automated tests
+
+No PLC or Modbus link needed — these only cover the register-encoding
+logic and the xacro/URDF, not the PLC's own behavior (that part is the
+manual, hardware-gated checklist in TODOs.md):
+
+```bash
+colcon build --packages-select caddy_ai2_ros2_plc_schneider_tm241ce40t --cmake-args -DBUILD_TESTING=ON
+colcon test --packages-select caddy_ai2_ros2_plc_schneider_tm241ce40t
+colcon test-result --verbose
+```
+
 ## PLC-side setup
 
 1. Load `project_machine_expert/PLC_Machine_Expert_Basic_Caddy_AI2.project`

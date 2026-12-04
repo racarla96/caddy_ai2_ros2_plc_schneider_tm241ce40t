@@ -14,31 +14,16 @@
 
 #include "caddy_ai2_ros2_plc_schneider_tm241ce40t/plc_schneider_hardware.hpp"
 
-#include <algorithm>
 #include <cerrno>
 #include <cstring>
-#include <limits>
 #include <stdexcept>
 
+#include "caddy_ai2_ros2_plc_schneider_tm241ce40t/modbus_conversions.hpp"
 #include "hardware_interface/types/hardware_interface_type_values.hpp"
 #include "rclcpp/rclcpp.hpp"
 
 namespace caddy_ai2_ros2_plc_schneider_tm241ce40t
 {
-
-namespace
-{
-// get_command() returns a double; clamp before the narrowing cast to
-// int16_t -- casting an out-of-range double to an integer type is
-// undefined behavior in C++, not just a truncation.
-int16_t clamp_to_int16(double value)
-{
-  const double clamped = std::clamp(
-    value, static_cast<double>(std::numeric_limits<int16_t>::min()),
-    static_cast<double>(std::numeric_limits<int16_t>::max()));
-  return static_cast<int16_t>(clamped);
-}
-}  // namespace
 
 // Order matches GVL_MODBUS registers 1..8 (PC -> PLC).
 const std::array<std::string, PlcSchneiderHardware::kCommandInterfacesSize>
@@ -234,10 +219,9 @@ hardware_interface::return_type PlcSchneiderHardware::read(
 
   for (std::size_t i = 0; i < kStateInterfacesSize; ++i)
   {
-    // plc_state (index 1) is the only signed register on read; reinterpret
-    // its bit pattern as int16_t before converting to double.
+    // plc_state is the only signed register on read.
     const double value = (kStateInterfaceNames[i] == "plc_state")
-                            ? static_cast<double>(static_cast<int16_t>(read_regs_[i]))
+                            ? signed_register_to_double(read_regs_[i])
                             : static_cast<double>(read_regs_[i]);
     set_state(kStateInterfaceNames[i], value);
   }
@@ -254,9 +238,10 @@ hardware_interface::return_type PlcSchneiderHardware::write(
   for (std::size_t i = 0; i < kCommandInterfacesSize; ++i)
   {
     // velocity (mm/s, signed) is the only command written as a signed value.
+    const double command = get_command(kCommandInterfaceNames[i]);
     write_regs_[1 + i] = (kCommandInterfaceNames[i] == "velocity")
-                            ? static_cast<uint16_t>(clamp_to_int16(get_command(kCommandInterfaceNames[i])))
-                            : static_cast<uint16_t>(get_command(kCommandInterfaceNames[i]) != 0.0 ? 1 : 0);
+                            ? static_cast<uint16_t>(clamp_to_int16(command))
+                            : bool_command_to_register(command);
   }
 
   if (modbus_write_registers(mb_, kCommandBaseAddress, kCommandRegisterCount, write_regs_.data()) == -1)

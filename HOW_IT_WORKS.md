@@ -176,6 +176,16 @@ Notes:
   using this interface must write `velocity = 0.0` on every cycle (per the
   PLC-side comment) and should not set `control_request = 1` for anything
   beyond interface-level testing.
+- **Conversions split into `modbus_conversions.hpp`, header-only, no
+  `libmodbus`/`hardware_interface` includes**: `clamp_to_int16` (used for
+  `velocity`), `bool_command_to_register` (used for every other command)
+  and `signed_register_to_double` (used for `plc_state`) are the only
+  nontrivial logic in this package. Keeping them free of the Modbus/
+  ros2_control types lets `test/test_modbus_conversions.cpp` exercise
+  every edge case (int16 saturation, the 0/nonzero bool convention, the
+  negative `plc_state` bit-pattern reinterpretation) as a plain gtest,
+  with no PLC, no Modbus link and no `controller_manager` — see
+  TODOs.md, these 8 cases pass as of 2026-12-04.
 
 ## Interfaces summary
 
