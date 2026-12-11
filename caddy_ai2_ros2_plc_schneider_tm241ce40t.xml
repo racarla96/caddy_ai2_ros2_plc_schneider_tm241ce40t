@@ -1,15 +1,9 @@
 <library path="caddy_ai2_ros2_plc_schneider_tm241ce40t">
-  <class
-    name="caddy_ai2_ros2_plc_schneider_tm241ce40t/PlcSchneiderHardware"
-    type="caddy_ai2_ros2_plc_schneider_tm241ce40t::PlcSchneiderHardware"
-    base_class_type="hardware_interface::SystemInterface">
+  <class name="caddy_ai2_ros2_plc_schneider_tm241ce40t/PlcSchneiderHardware"
+         type="caddy_ai2_ros2_plc_schneider_tm241ce40t::PlcSchneiderHardware"
+         base_class_type="hardware_interface::SystemInterface">
     <description>
-      ros2_control hardware interface for the Caddy AI2 safety/body PLC
-      (Schneider M241 TM241CE40T). Talks Modbus TCP to the PLC's embedded
-      server, exchanging the ICD defined in GVL_MODBUS of the Machine
-      Expert project (project_machine_expert/). Exposes mode arbitration
-      (control_request, PLC state), velocity passthrough, light/blinker
-      requests and E-Stop/Interlock state as a single gpio component.
+      ros2_control hardware interface for the Caddy AI2 PLC (Schneider M241 TM241CE40T) over Modbus TCP.
     </description>
   </class>
 </library>

@@ -26,25 +26,26 @@ namespace caddy_ai2_ros2_plc_schneider_tm241ce40t
 {
 
 // Order matches GVL_MODBUS registers 1..8 (PC -> PLC).
+// ros2_control indexes gpio interfaces by full name "<gpio>/<interface>".
 const std::array<std::string, PlcSchneiderHardware::kCommandInterfacesSize>
   PlcSchneiderHardware::kCommandInterfaceNames = {{
-    "control_request",
-    "velocity",
-    "req_low_light",
-    "req_high_light",
-    "req_position",
-    "req_hazard",
-    "req_blinker_l",
-    "req_blinker_r",
+    "plc_io/control_request",
+    "plc_io/velocity",
+    "plc_io/req_low_light",
+    "plc_io/req_high_light",
+    "plc_io/req_position",
+    "plc_io/req_hazard",
+    "plc_io/req_blinker_l",
+    "plc_io/req_blinker_r",
 }};
 
 // Order matches GVL_MODBUS registers 9..12 (PLC -> PC).
 const std::array<std::string, PlcSchneiderHardware::kStateInterfacesSize>
   PlcSchneiderHardware::kStateInterfaceNames = {{
-    "plc_heartbeat",
-    "plc_state",
-    "interlock",
-    "estop_active",
+    "plc_io/plc_heartbeat",
+    "plc_io/plc_state",
+    "plc_io/interlock",
+    "plc_io/estop_active",
 }};
 
 PlcSchneiderHardware::~PlcSchneiderHardware()
@@ -220,7 +221,7 @@ hardware_interface::return_type PlcSchneiderHardware::read(
   for (std::size_t i = 0; i < kStateInterfacesSize; ++i)
   {
     // plc_state is the only signed register on read.
-    const double value = (kStateInterfaceNames[i] == "plc_state")
+    const double value = (kStateInterfaceNames[i] == "plc_io/plc_state")
                             ? signed_register_to_double(read_regs_[i])
                             : static_cast<double>(read_regs_[i]);
     set_state(kStateInterfaceNames[i], value);
@@ -239,7 +240,7 @@ hardware_interface::return_type PlcSchneiderHardware::write(
   {
     // velocity (mm/s, signed) is the only command written as a signed value.
     const double command = get_command(kCommandInterfaceNames[i]);
-    write_regs_[1 + i] = (kCommandInterfaceNames[i] == "velocity")
+    write_regs_[1 + i] = (kCommandInterfaceNames[i] == "plc_io/velocity")
                             ? static_cast<uint16_t>(clamp_to_int16(command))
                             : bool_command_to_register(command);
   }

@@ -56,6 +56,11 @@ install(
   DIRECTORY bringup/launch bringup/config
   DESTINATION share/${PROJECT_NAME}
 )
+# Test guiado de la secuencia del PLC: ros2 run <pkg> plc_sequence_test.py
+install(
+  PROGRAMS scripts/plc_sequence_test.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 install(TARGETS ${PROJECT_NAME}
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
